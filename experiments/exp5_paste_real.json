@@ -1,0 +1,28 @@
+{
+  "note": "Từ exp4, thêm augmentation offline dán vật thể (paste_person và paste_car) lên nền ảnh đường thật để bổ sung người đi bộ và xe nhỏ không bị lệch nền.",
+  "real": 1,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 1.0,
+    "mixup": 0.15
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "real",
+    "paste_car": 2,
+    "paste_person": 3
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

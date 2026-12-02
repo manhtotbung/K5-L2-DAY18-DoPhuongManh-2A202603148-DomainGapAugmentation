@@ -1,0 +1,10 @@
+{
+  "note": "Trộn 200 ảnh synthetic ngẫu nhiên (chưa lọc) với 30 ảnh thật để kiểm tra dữ liệu mô phỏng thô có cải thiện AP50 trên ảnh thật hay không.",
+  "real": 1,
+  "synth": {"count": 200},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,27 @@
+{
+  "note": "Từ exp4, thêm bản sao offline áp dụng đổi phong cách FDA mượn phổ màu từ ảnh train thật sang ảnh synthetic nhằm thu hẹp khác biệt ánh sáng và màu sắc.",
+  "real": 1,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 1.0,
+    "mixup": 0.15
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda"
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

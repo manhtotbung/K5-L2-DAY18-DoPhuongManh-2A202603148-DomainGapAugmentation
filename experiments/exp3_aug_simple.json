@@ -1,0 +1,21 @@
+{
+  "note": "Giữ nguyên dữ liệu exp2, chỉ bật augmentation đơn giản (lật ngang, dịch, thu phóng và biến thiên màu HSV) để đo riêng tác động của biến đổi cơ bản.",
+  "real": 1,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

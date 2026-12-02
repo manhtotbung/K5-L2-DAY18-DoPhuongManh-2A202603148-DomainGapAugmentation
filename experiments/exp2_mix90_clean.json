@@ -1,0 +1,14 @@
+{
+  "note": "Lọc bỏ ảnh đêm và 130 ảnh synthetic có xe buýt chắn đường/lỗi kẹt tường, giảm xuống 90 ảnh đường thoáng ban ngày để giảm nhiễu domain gap.",
+  "real": 1,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
