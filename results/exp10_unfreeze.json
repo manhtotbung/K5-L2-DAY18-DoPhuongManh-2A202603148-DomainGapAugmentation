@@ -1,0 +1,94 @@
+{
+  "name": "exp10_unfreeze",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp9, mở khóa toàn bộ backbone (freeze=0 thay vì 10) để các tầng trích đặc trưng thích nghi sâu hơn với góc nhìn dashcam và vật thể nhỏ.",
+    "real": 3,
+    "synth": {
+      "count": 44,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.3
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4
+    },
+    "iterations": 1200,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 44,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 245,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 12,
+        "fp": 17,
+        "ap50": 37.9,
+        "recall": 52.2,
+        "precision": 41.4
+      },
+      "car": {
+        "support": 103,
+        "tp": 72,
+        "fp": 9,
+        "ap50": 78.7,
+        "recall": 69.9,
+        "precision": 88.9
+      },
+      "all": {
+        "support": 126,
+        "tp": 84,
+        "fp": 26,
+        "ap50": 58.3,
+        "recall": 66.7,
+        "precision": 76.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 3,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 89.7
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 4,
+        "ap50": 94.7,
+        "recall": 95.5,
+        "precision": 84.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 7,
+        "ap50": 97.3,
+        "recall": 97.9,
+        "precision": 87.0
+      }
+    }
+  }
+}

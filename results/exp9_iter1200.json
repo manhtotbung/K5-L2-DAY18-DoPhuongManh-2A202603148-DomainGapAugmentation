@@ -1,0 +1,94 @@
+{
+  "name": "exp9_iter1200",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp8, chỉ tăng số bước huấn luyện iterations từ 400 lên 1200 vì tập dữ liệu mở rộng (194 ảnh) cần nhiều epoch hơn để hội tụ dưới augmentation.",
+    "real": 3,
+    "synth": {
+      "count": 44,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.3
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4
+    },
+    "iterations": 1200,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 44,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 224,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 12,
+        "fp": 16,
+        "ap50": 44.0,
+        "recall": 52.2,
+        "precision": 42.9
+      },
+      "car": {
+        "support": 103,
+        "tp": 78,
+        "fp": 17,
+        "ap50": 81.9,
+        "recall": 75.7,
+        "precision": 82.1
+      },
+      "all": {
+        "support": 126,
+        "tp": 90,
+        "fp": 33,
+        "ap50": 63.0,
+        "recall": 71.4,
+        "precision": 73.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 20,
+        "fp": 5,
+        "ap50": 90.9,
+        "recall": 90.9,
+        "precision": 80.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 6,
+        "ap50": 95.5,
+        "recall": 95.8,
+        "precision": 88.5
+      }
+    }
+  }
+}

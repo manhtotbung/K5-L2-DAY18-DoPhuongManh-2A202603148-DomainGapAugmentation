@@ -1,0 +1,94 @@
+{
+  "name": "exp8_imgsz640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giữ nguyên toàn bộ dữ liệu và augmentation của exp7, chỉ nâng kích thước ảnh train/suy luận imgsz từ 480 lên 640 để tăng độ phân giải cho xe và người đi bộ ở xa.",
+    "real": 3,
+    "synth": {
+      "count": 44,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.3
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4
+    },
+    "iterations": 400,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 44,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 89,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 14,
+        "fp": 18,
+        "ap50": 46.1,
+        "recall": 60.9,
+        "precision": 43.8
+      },
+      "car": {
+        "support": 103,
+        "tp": 73,
+        "fp": 14,
+        "ap50": 80.0,
+        "recall": 70.9,
+        "precision": 83.9
+      },
+      "all": {
+        "support": 126,
+        "tp": 87,
+        "fp": 32,
+        "ap50": 63.0,
+        "recall": 69.0,
+        "precision": 73.1
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 5,
+        "ap50": 98.2,
+        "recall": 95.5,
+        "precision": 80.8
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 6,
+        "ap50": 99.1,
+        "recall": 97.9,
+        "precision": 88.7
+      }
+    }
+  }
+}

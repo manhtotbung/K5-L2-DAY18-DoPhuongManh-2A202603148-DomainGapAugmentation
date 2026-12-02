@@ -1,0 +1,95 @@
+{
+  "name": "exp5_paste_real",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp4, thêm augmentation offline dán vật thể (paste_person và paste_car) lên nền ảnh đường thật để bổ sung người đi bộ và xe nhỏ không bị lệch nền.",
+    "real": 1,
+    "synth": {
+      "count": 90,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 1.0,
+      "mixup": 0.15
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "real",
+      "paste_car": 2,
+      "paste_person": 3
+    },
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 90,
+    "augmented": 30
+  },
+  "device": "0",
+  "train_seconds": 87,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 12,
+        "fp": 12,
+        "ap50": 41.9,
+        "recall": 52.2,
+        "precision": 50.0
+      },
+      "car": {
+        "support": 103,
+        "tp": 60,
+        "fp": 13,
+        "ap50": 69.8,
+        "recall": 58.3,
+        "precision": 82.2
+      },
+      "all": {
+        "support": 126,
+        "tp": 72,
+        "fp": 25,
+        "ap50": 55.8,
+        "recall": 57.1,
+        "precision": 74.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 4,
+        "ap50": 98.0,
+        "recall": 95.5,
+        "precision": 84.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 5,
+        "ap50": 99.0,
+        "recall": 97.9,
+        "precision": 90.4
+      }
+    }
+  }
+}
