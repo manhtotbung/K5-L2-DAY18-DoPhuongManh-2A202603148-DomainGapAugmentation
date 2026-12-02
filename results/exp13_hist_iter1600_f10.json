@@ -1,0 +1,93 @@
+{
+  "name": "exp13_hist_iter1600_f10",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp11_mosaic_hist, tăng iterations lên 1600 và giữ khóa backbone (freeze=10) để kiểm tra khả năng kết hợp car AP cao của freeze=10 với hist và mosaic.",
+    "real": 4,
+    "synth": {
+      "count": 90,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.35,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "hist"
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 90,
+    "augmented": 90
+  },
+  "device": "0",
+  "train_seconds": 293,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 11,
+        "fp": 18,
+        "ap50": 28.7,
+        "recall": 47.8,
+        "precision": 37.9
+      },
+      "car": {
+        "support": 103,
+        "tp": 75,
+        "fp": 10,
+        "ap50": 77.2,
+        "recall": 72.8,
+        "precision": 88.2
+      },
+      "all": {
+        "support": 126,
+        "tp": 86,
+        "fp": 28,
+        "ap50": 53.0,
+        "recall": 68.3,
+        "precision": 75.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 20,
+        "fp": 4,
+        "ap50": 96.9,
+        "recall": 90.9,
+        "precision": 83.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 4,
+        "ap50": 98.5,
+        "recall": 95.8,
+        "precision": 92.0
+      }
+    }
+  }
+}

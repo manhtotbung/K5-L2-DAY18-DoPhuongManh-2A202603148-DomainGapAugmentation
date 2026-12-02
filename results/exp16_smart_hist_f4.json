@@ -1,0 +1,99 @@
+{
+  "name": "exp16_smart_hist_f4",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp real=6, 90 ảnh synthetic sạch ban ngày, hist_synth + smart_paste + biến thiên sáng/tương phản nhẹ, mosaic=0.6, mixup=0.1 và mở sâu từ tầng 4 (freeze=4) ở 1600 bước.",
+    "real": 6,
+    "synth": {
+      "count": 90,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.35,
+      "mosaic": 0.6,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "all",
+      "style": "hist_synth",
+      "smart_paste": 1,
+      "paste_person": 5,
+      "paste_car": 1,
+      "brightness": 0.2,
+      "contrast": 0.2
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 4
+  },
+  "train_images": {
+    "real": 180,
+    "synth": 90,
+    "augmented": 120
+  },
+  "device": "0",
+  "train_seconds": 300,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 14,
+        "fp": 18,
+        "ap50": 55.1,
+        "recall": 60.9,
+        "precision": 43.8
+      },
+      "car": {
+        "support": 103,
+        "tp": 77,
+        "fp": 13,
+        "ap50": 80.7,
+        "recall": 74.8,
+        "precision": 85.6
+      },
+      "all": {
+        "support": 126,
+        "tp": 91,
+        "fp": 31,
+        "ap50": 67.9,
+        "recall": 72.2,
+        "precision": 74.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 2,
+        "ap50": 99.0,
+        "recall": 92.3,
+        "precision": 92.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 3,
+        "ap50": 98.9,
+        "recall": 100.0,
+        "precision": 88.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 5,
+        "ap50": 99.0,
+        "recall": 95.8,
+        "precision": 90.2
+      }
+    }
+  }
+}

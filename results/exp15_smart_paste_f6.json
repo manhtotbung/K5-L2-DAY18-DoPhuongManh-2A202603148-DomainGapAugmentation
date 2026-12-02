@@ -1,0 +1,95 @@
+{
+  "name": "exp15_smart_paste_f6",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Tăng tỷ trọng nền đường thật (real=6, 2 bản sao smart_paste lên ảnh thật với paste_person=6, paste_car=1), trộn 90 ảnh synthetic sạch ban ngày, mosaic=0.7 và freeze=6 ở 1600 bước.",
+    "real": 6,
+    "synth": {
+      "count": 90,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.35,
+      "mosaic": 0.7
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "smart_paste": 1,
+      "paste_person": 6,
+      "paste_car": 1
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 6
+  },
+  "train_images": {
+    "real": 180,
+    "synth": 90,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 288,
+  "labels": "d916bbb9e2a8",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 12,
+        "fp": 17,
+        "ap50": 40.9,
+        "recall": 52.2,
+        "precision": 41.4
+      },
+      "car": {
+        "support": 103,
+        "tp": 73,
+        "fp": 9,
+        "ap50": 79.0,
+        "recall": 70.9,
+        "precision": 89.0
+      },
+      "all": {
+        "support": 126,
+        "tp": 85,
+        "fp": 26,
+        "ap50": 60.0,
+        "recall": 67.5,
+        "precision": 76.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 2,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 92.9
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 2,
+        "ap50": 98.4,
+        "recall": 95.5,
+        "precision": 91.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 4,
+        "ap50": 99.2,
+        "recall": 97.9,
+        "precision": 92.2
+      }
+    }
+  }
+}
