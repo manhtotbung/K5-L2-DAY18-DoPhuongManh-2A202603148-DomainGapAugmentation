@@ -1,0 +1,32 @@
+{
+  "note": "Kết hợp real=6, 90 ảnh synthetic sạch ban ngày, hist_synth + smart_paste + biến thiên sáng/tương phản nhẹ, mosaic=0.6, mixup=0.1 và mở sâu từ tầng 4 (freeze=4) ở 1600 bước.",
+  "real": 6,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.35,
+    "mosaic": 0.6,
+    "mixup": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "all",
+    "style": "hist_synth",
+    "smart_paste": 1,
+    "paste_person": 5,
+    "paste_car": 1,
+    "brightness": 0.2,
+    "contrast": 0.2
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 4
+}

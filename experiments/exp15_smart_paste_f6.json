@@ -1,0 +1,28 @@
+{
+  "note": "Tăng tỷ trọng nền đường thật (real=6, 2 bản sao smart_paste lên ảnh thật với paste_person=6, paste_car=1), trộn 90 ảnh synthetic sạch ban ngày, mosaic=0.7 và freeze=6 ở 1600 bước.",
+  "real": 6,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.35,
+    "mosaic": 0.7
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "smart_paste": 1,
+    "paste_person": 6,
+    "paste_car": 1
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 6
+}
