@@ -1,0 +1,27 @@
+{
+  "note": "Tăng trọng số ảnh thật (real=3), chỉ giữ 44 ảnh synthetic trời quang sạch, thêm 2 bản sao dán person lên nền đường thật và giảm scale=0.3 để tránh thu nhỏ vật thể quá mức.",
+  "real": 3,
+  "synth": {
+    "count": 44,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.3
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_person": 4
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

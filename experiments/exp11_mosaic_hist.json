@@ -1,0 +1,26 @@
+{
+  "note": "Thử đổi phong cách bằng histogram matching (hist) thay cho FDA trên 90 ảnh synthetic sạch ban ngày kết hợp real=4, mosaic=0.8, imgsz=640, iterations=1200 và freeze=0.",
+  "real": 4,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.35,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "hist"
+  },
+  "iterations": 1200,
+  "imgsz": 640,
+  "freeze": 0
+}

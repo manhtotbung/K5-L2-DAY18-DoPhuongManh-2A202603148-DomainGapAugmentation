@@ -1,0 +1,27 @@
+{
+  "note": "Từ exp8, chỉ tăng số bước huấn luyện iterations từ 400 lên 1200 vì tập dữ liệu mở rộng (194 ảnh) cần nhiều epoch hơn để hội tụ dưới augmentation.",
+  "real": 3,
+  "synth": {
+    "count": 44,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.3
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_person": 4
+  },
+  "iterations": 1200,
+  "imgsz": 640,
+  "freeze": 10
+}

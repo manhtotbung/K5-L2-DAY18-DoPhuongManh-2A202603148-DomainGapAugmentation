@@ -1,0 +1,29 @@
+{
+  "note": "Kết hợp 90 ảnh synthetic sạch ban ngày, real=3, 2 bản sao dán vật thể + biến đổi sáng/tương phản trên nền thật, mosaic=0.5 và mở một phần backbone (freeze=6) ở imgsz=640.",
+  "real": 3,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.35,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_car": 1,
+    "paste_person": 4,
+    "brightness": 0.25,
+    "contrast": 0.25
+  },
+  "iterations": 1200,
+  "imgsz": 640,
+  "freeze": 6
+}
